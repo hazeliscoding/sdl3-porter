@@ -122,6 +122,10 @@ def main():
     parser.add_argument("--references", default=str(REFERENCES), help=argparse.SUPPRESS)
     args = parser.parse_args()
 
+    for path in args.paths:
+        if not Path(path).exists():
+            sys.exit(f"No such file or folder: {path}")
+
     files = list(source_files(args.paths))
     if not files:
         sys.exit("No C, C++ or Objective-C sources under " + " ".join(args.paths))
