@@ -256,6 +256,14 @@ set_tests_properties(trap-searches-missing PROPERTIES
   PASS_REGULAR_EXPRESSION "bool-returns: its search finds nothing in fixtures/bool-returns/naive"
 )
 
+# A valid source directory must not hide a typo in another input path.
+add_test(NAME find-traps-missing-path
+  COMMAND ${Python3_EXECUTABLE} ${find_traps} ${CMAKE_CURRENT_SOURCE_DIR}/samples/bounce/src no-such-dir
+)
+set_tests_properties(find-traps-missing-path PROPERTIES
+  PASS_REGULAR_EXPRESSION "No such file or folder: no-such-dir"
+)
+
 # find_traps.py notes which hint strings SDL3 removed or renamed, from the
 # bundled header and guide. These break if either file's format changes.
 foreach(kind IN ITEMS removed renamed)
